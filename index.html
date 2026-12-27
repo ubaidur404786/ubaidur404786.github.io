@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ubaid Ur Rehman · Machine Learning & AI Engineer</title>
 <meta name="description" content="Ubaid Ur Rehman, Machine Learning & AI Engineer in Lille, France. Explainable time-series AI, LLM/RAG systems, computer vision, edge AI and MLOps.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0891b2">
+<link rel="canonical" href="https://ubaidur404786.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ubaidur404786.github.io/">
+<meta property="og:title" content="Ubaid Ur Rehman · Machine Learning & AI Engineer">
+<meta property="og:description" content="Explainable time-series AI, LLM/RAG systems, computer vision, edge AI and MLOps. Lille, France.">
+<meta property="og:image" content="https://ubaidur404786.github.io/img/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ubaid Ur Rehman · Machine Learning & AI Engineer">
+<meta name="twitter:description" content="Explainable time-series AI, LLM/RAG systems, computer vision, edge AI and MLOps.">
+<meta name="twitter:image" content="https://ubaidur404786.github.io/img/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -162,6 +177,8 @@ footer{padding:40px 0;text-align:center;color:var(--mut);font-size:13px}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.hero,.about,.edu,.papers{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stats,.cvs{grid-template-columns:1fr 1fr}.skw{grid-template-columns:86px 1fr}.major div:not(.ic),.major .n{display:none}.major{justify-content:center;padding:10px}.exp{grid-template-columns:86px 1fr!important;gap:12px}.tab{padding:10px;justify-content:center}.tab div:not(.ph){display:none}.tab.on{margin-left:0}.panel{padding:20px}nav a:not(.logo){padding:8px 8px;font-size:12.5px}.orbit{max-width:320px}.stage{height:620px}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}nav{width:94%;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}.chip-f{font-size:11px}}
+#work{overflow-x:clip}
+@media(max-width:700px){.stage{height:470px;margin-top:24px}.slide .in{height:450px}.slide img{height:170px}.slide .body{padding:14px 16px}.slide h3{font-size:20px}.slide p{font-size:13.5px}.ctrl{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -353,11 +370,11 @@ let wi=0,ci=0,del=false;const ty=document.getElementById('type');
 const ring=document.getElementById('ring'),dots=document.getElementById('dots');let cur=0;const N=RECENT.length;
 RECENT.forEach((r,i)=>{const s=document.createElement('div');s.className='slide';s.innerHTML=`<div class="in card" style="animation-delay:${-i*.9}s"><img src="${r.img}" alt="${r.t}" loading="lazy" onerror="this.style.display='none'"><div class="body"><div class="lab">${r.lab}</div><h3>${r.t}</h3><p>${r.d}</p><div class="res">▲ ${r.r}</div><div class="links">${r.gh?`<a href="${r.gh}" target="_blank" rel="noopener">GitHub →</a>`:''}${r.live?`<a href="${r.live}" target="_blank" rel="noopener">Open ↗</a>`:''}</div></div></div>`;s.onclick=e=>{if(i!==cur){e.preventDefault();go(i);rst()}};ring.appendChild(s);const d=document.createElement('i');d.onclick=()=>{go(i);rst()};dots.appendChild(d)});
 function go(i){cur=(i+N)%N;[...ring.children].forEach((s,j)=>{let o=j-cur;if(o>N/2)o-=N;if(o<-N/2)o+=N;const a=Math.abs(o);
- s.style.transform=`translateX(${o*68}%) translateZ(${-a*260}px) rotateY(${-o*22}deg) scale(${1-a*.06})`;s.style.opacity=a>2?0:1-a*.45;s.style.zIndex=10-a;s.style.filter=a?`blur(${a*1.2}px)`:'none';s.style.pointerEvents=a>2?'none':'auto'});[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur))}
+ const mob=innerWidth<700,lim=mob?1:2;s.style.transform=mob?`translateX(${o*92}%) scale(${1-a*.12})`:`translateX(${o*68}%) translateZ(${-a*260}px) rotateY(${-o*22}deg) scale(${1-a*.06})`;s.style.opacity=a>lim?0:1-a*(mob?.6:.45);s.style.zIndex=10-a;s.style.filter=a?`blur(${a*1.2}px)`:'none';s.style.pointerEvents=a>lim?'none':'auto'});[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===cur))}
 let auto;function rst(){clearInterval(auto)}
 document.getElementById('prev').onclick=()=>{go(cur-1);rst()};document.getElementById('next').onclick=()=>{go(cur+1);rst()};
 let sx=null;const stg=document.getElementById('stage');stg.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});stg.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40){go(cur+(d<0?1:-1));rst()}sx=null});
-stg.onmouseenter=()=>clearInterval(auto);stg.onmouseleave=rst;go(0);rst();
+addEventListener('resize',()=>go(cur));stg.onmouseenter=()=>clearInterval(auto);stg.onmouseleave=rst;go(0);rst();
 /* experience */
 const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
 function showExp(i){[...tabs.children].forEach((t,j)=>t.classList.toggle('on',i===j));const e=EXP[i];panel.innerHTML=`<div class="in"><h3>${e.role}</h3><div class="meta">${e.co} · ${e.when}</div><ul>${e.pts.map(p=>`<li>${p}</li>`).join('')}</ul><div class="tags">${e.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div></div>`}
