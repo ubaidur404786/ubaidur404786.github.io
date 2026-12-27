@@ -65,20 +65,22 @@ section{padding:110px 0 40px}
 .stat{padding:22px}
 .stat b{font-family:'Space Grotesk';font-size:38px;display:block;background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{font-size:13.5px;color:var(--mut)}
-.stage{position:relative;height:580px;margin-top:40px;perspective:1600px}
+.stage{position:relative;height:530px;margin-top:36px;perspective:1600px}
 .ring{position:absolute;inset:0;transform-style:preserve-3d}
 .slide{position:absolute;left:50%;top:10px;width:min(620px,86vw);margin-left:calc(min(620px,86vw)/-2);transition:1s cubic-bezier(.2,.7,.2,1);cursor:pointer}
-.slide .in{overflow:hidden;background:var(--slide);animation:float 7s ease-in-out infinite}
-.slide img{width:100%;height:270px;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
-.slide .body{padding:20px 24px}
+.slide .in{overflow:hidden;background:var(--slide);animation:float 7s ease-in-out infinite;height:500px;display:flex;flex-direction:column}
+.slide img{width:100%;height:230px;flex:none;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
+.slide .body{padding:18px 24px;display:flex;flex-direction:column;flex:1;min-height:0}
 .slide .lab{font-size:12px;color:var(--a);font-family:'JetBrains Mono'}
 .slide h3{font-size:24px;margin:6px 0}
-.slide p{color:var(--mut);font-size:14.5px}
+.slide p{color:var(--mut);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.slide .res{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slide .links{margin-top:auto!important;padding-top:10px}
 .res{margin-top:10px;font-size:13.5px;color:var(--ok)}
 .slide .links{display:flex;gap:16px;margin-top:12px;font-size:14px;font-weight:600}
 .slide .links a:hover{color:var(--a)}
-.ctrl{display:flex;justify-content:center;gap:12px;align-items:center}
-.ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:18px;cursor:pointer;transition:.2s}
+.ctrl{display:flex;justify-content:center;gap:12px;align-items:center;position:relative;z-index:30;margin-top:14px}
+.ctrl button{width:50px;height:50px;border-radius:50%;border:1px solid var(--a);background:var(--slide);box-shadow:0 6px 18px rgba(0,0,0,.15);color:var(--txt);font-size:18px;cursor:pointer;transition:.2s}
 .ctrl button:hover{border-color:var(--a)}
 .dots{display:flex;gap:7px}.dots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:.3s;cursor:pointer}.dots i.on{width:26px;background:var(--a)}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:30px}
@@ -274,7 +276,7 @@ footer{padding:40px 0;text-align:center;color:var(--mut);font-size:13px}
 <script>
 const GH='https://github.com/ubaidur404786/';
 const RECENT=[
- {t:'Anomaly Inspector',lab:'New · Label → Cause → Explanation',img:'img/anomaly-storage.jpg',d:'Label → Cause → Explanation. It finds <b>when</b> something went wrong, names <b>which part broke</b>, and writes a short report like an expert would, so a human can act before the failure. Works for wrong values (servers, machines), wrong patterns (heartbeats), weak labels (only "something was wrong") and many sensors with one cause (a real storage system with 171 sensors, SHAD). 6 datasets and 19 recorded cases (servers, taxis, heartbeats, train compressor, storage). Press <b>Investigate</b> on any alert: label, possible cause, plain-words explanation, cost with example prices and the test result. Also: a saved Chronos-2 forecast, your own CSV checked in the browser, a guided tour and ten models drawn layer by layer. Runs in your browser with ONNX.',r:'Root cause on SHAD: broken part first in 97% vs 67% best published method · VUS-PR 0.96 vs 0.71 · train compressor air leaks 3 of 3 noticed (MetroPT-3)',gh:GH+'anomaly-inspector',live:'https://ubaidur404786.github.io/anomaly-inspector/'},
+ {t:'Anomaly Inspector',lab:'New · Label → Cause → Explanation',img:'img/anomaly-storage.jpg',d:'Finds <b>when</b> something went wrong, names <b>which part broke</b> and explains it in plain words. 6 datasets: servers, heartbeats, train compressor, 171-sensor storage system. Runs in your browser.',r:'Broken part first in 97% vs 67% best published method · VUS-PR 0.96 vs 0.71',gh:GH+'anomaly-inspector',live:'https://ubaidur404786.github.io/anomaly-inspector/'},
  {t:'Forecast-SEA + EvidenceCast',lab:'Interpretable forecasting',img:'img/forecast-sea.png',d:'A forecaster whose explanation is the forecast itself: baseline + signed evidence per signal and time window. Predicts the next 24 h from the last 168 h, with a live Streamlit dashboard.',r:'Best of 6 models on RTE France load · MAE 1,342 MW, sMAPE 2.61%',gh:GH+'ts_forcasting',live:'https://tsforcasting-aq2v4svvwleycirnmzebgw.streamlit.app/'},
  {t:'LiveCap',lab:'Speech AI · Chrome extension',img:'img/livecap.jpg',d:'French captions with the English translation on any Facebook, Instagram or TikTok video, word by word. Runs entirely inside Chrome on your CPU: no server, no account.',r:'11× faster than real time on 4 CPU threads · 174 MB',gh:GH+'livecap',live:GH+'livecap/releases'},
  {t:'MinutePilot',lab:'AI agent',img:'img/minute-pilot.png',d:'From meeting to action: minutes, then email, tasks, calendar and register after one-click approval. n8n + FastAPI + local Ollama and Whisper.',r:'Human-in-the-loop · fully local · 0 € running cost',gh:GH+'minutepilot'},
