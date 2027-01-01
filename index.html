@@ -204,6 +204,7 @@ footer{padding:40px 0;text-align:center;color:var(--mut);font-size:13px}
         <a class="btn pri" href="#work">See recent work →</a>
         <a class="btn" href="https://github.com/ubaidur404786" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/ubaid-ur-rehman-422212177" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://huggingface.co/ubaidii123" target="_blank" rel="noopener">Hugging Face</a>
         <a class="btn" href="#cv">Download CV</a>
       </div>
     </div>
@@ -276,6 +277,7 @@ footer{padding:40px 0;text-align:center;color:var(--mut);font-size:13px}
       <div class="btns">
         <a class="btn pri" href="mailto:ubaidfr404786@gmail.com">✉ ubaidfr404786@gmail.com</a>
         <a class="btn" href="https://www.linkedin.com/in/ubaid-ur-rehman-422212177" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://huggingface.co/ubaidii123" target="_blank" rel="noopener">Hugging Face</a>
         <a class="btn" href="https://github.com/ubaidur404786" target="_blank" rel="noopener">GitHub</a>
       </div>
       <div class="cvs" id="cv">
@@ -313,6 +315,7 @@ const EXP=[
 const CATS=['All','Explainable AI','Time series','LLM & RAG','Vision','Edge AI','MLOps & Cloud','Data Science'];
 const P=[
  {t:'Anomaly Inspector',c:['Explainable AI','Time series'],lab:'New · Anomaly detection',img:'img/anomaly-inspector.jpg',d:'Label → Cause → Explanation: finds when it happened, which part broke, and explains it in plain words so you can act before failure. 5 layers from z-score to TCN / CNN autoencoder, SEA-Net, root cause on 171 storage sensors (SHAD), air leaks on a train compressor (MetroPT-3) and a Chronos-2 forecast. Investigate gives label, cause, explanation and cost. Models run in the browser.',r:'Broken part first in 97% vs 67% (SHAD) · heartbeats F1 up to 1.00',tg:['PyTorch','ONNX Runtime Web','XGBoost','React','TypeScript'],gh:'anomaly-inspector',live:'https://ubaidur404786.github.io/anomaly-inspector/'},
+ {t:'Downtime Inspector',c:['Time series','LLM & RAG','MLOps & Cloud'],lab:'New · Industrial anomaly + fine-tuned LLM',k:['0.80','balanced accuracy, own Qwen3-1.7B (XGBoost 0.92)'],d:'Watches machine and server sensors and says what happened, since when and what to check first. Runs in the browser or self-hosted with Docker, live monitor and email/MQTT alerts. My Qwen3-1.7B, QLoRA-tuned on RATs40K on a 6 GB laptop GPU, explains each anomaly in JSON; public on Hugging Face. Full-data training and SHAD test ongoing.',r:'Open model anyone can use · XGBoost vs fine-tuned vs base compared',tg:['QLoRA','Qwen3','FastAPI','React','Docker'],gh:'downtime-inspector',live:'https://huggingface.co/ubaidii123/rats-qwen3-1.7b'},
  {t:'Forecast-SEA + EvidenceCast',c:['Explainable AI','Time series'],lab:'Interpretable forecasting',img:'img/forecast-sea.png',d:'Forecast = baseline + exact signed evidence per signal and window (checked by a unit test). Live dashboard with evidence heatmap, what-if and anomalies.',r:'Best of 6 on RTE France · MAE 1,342 MW',tg:['PatchTST','MIL','Streamlit','FastAPI'],gh:'ts_forcasting',live:'https://tsforcasting-aq2v4svvwleycirnmzebgw.streamlit.app/'},
  {t:'SEA-Net Studio',c:['Explainable AI','Time series'],lab:'Interpretable AI',img:'img/seanet.png',d:'41K-parameter SEA-Net in ONNX labels a signal, shades the decisive moments, and an LLM explains the result.',r:'WebTraffic 94.2% · Wafer 99.9%',tg:['ONNX','FastAPI','React','LLM'],gh:'seanet-studio',live:'https://ubaidur404786.github.io/seanet-studio/'},
  {t:'EvidenceMIL',c:['Explainable AI','Vision'],lab:'Pathology · MIL',k:['0.911','slide AUROC on CAMELYON16 (130 slides, 3 seeds)'],d:'Reads a huge slide as a bag of patches and shows exactly which patches produced the score. Counterfactual test and verified report.',r:'Top-10 patches 90% inside tumour',tg:['PyTorch','MIL','FastAPI','React'],gh:'evidence-mil',live:'https://ubaidur404786.github.io/evidence-mil'},
